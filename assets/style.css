@@ -1,0 +1,173 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Barlow+Condensed:wght@600;700&display=swap");
+
+:root {
+    color-scheme: dark;
+
+    --fundo: #0c0c0d;
+    --painel: #161617;
+    --campo: #0c0c0d;
+    --linha: #2f2f31;
+    --texto: #ecebea;
+    --texto-suave: #9d9da1;
+    --vermelho: #d7261e;
+    --vermelho-escuro: #b01c16;
+    --foco: #ff6a60;
+
+    --fonte-titulo: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+    --fonte-texto: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: var(--fonte-texto);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+}
+
+
+
+header {
+    background: var(--vermelho);
+    color: #fff;
+    padding: 2.5rem 1.5rem 2.25rem;
+    text-align: center;
+    border-bottom: 5px solid white;
+}
+
+header h1 {
+    max-width: 60rem;
+    margin: 0 auto;
+    font-family: var(--fonte-titulo);
+    font-weight: 700;
+    font-size: clamp(0.75rem, 3.8vw, 2.25rem);
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+}
+
+main {
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+    gap: 1.5rem;
+    align-items: start;
+}
+
+form {
+    background: var(--painel);
+    border: 1px solid var(--linha);
+    border-radius: 4px;
+    padding: 1.5rem;
+}
+
+form h2 {
+    margin: 0 0 0.25rem;
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    font-size: 1.6rem;
+    line-height: 1.2;
+}
+
+form p {
+    margin: 0 0 1rem;
+    color: var(--texto-suave);
+}
+
+input[type="file"] {
+    display: block;
+    width: 100%;
+    padding: 0.9rem;
+    margin-bottom: 1.25rem;
+    background: var(--campo);
+    border: 2px solid var(--linha);
+    border-radius: 4px;
+    color: var(--texto);
+    font: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+}
+
+input[type="file"]:hover {
+    border-color: var(--vermelho);
+}
+
+input[type="file"]::file-selector-button {
+    margin-right: 0.9rem;
+    padding: 0.5rem 0.9rem;
+    background: transparent;
+    color: var(--texto);
+    border: 1px solid var(--texto-suave);
+    border-radius: 4px;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background: var(--vermelho);
+    border-color: var(--vermelho);
+    color: #fff;
+}
+
+button[type="submit"] {
+    width: 100%;
+    padding: 0.8rem 1.25rem;
+    background: var(--vermelho);
+    color: #fff;
+    border: 2px solid var(--vermelho);
+    border-radius: 4px;
+    font-family: var(--fonte-titulo);
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+button[type="submit"]:hover {
+    background: var(--vermelho-escuro);
+    border-color: var(--vermelho-escuro);
+}
+
+button[type="submit"]:active {
+    transform: translateY(1px);
+}
+
+input[type="file"]:focus-visible,
+button[type="submit"]:focus-visible {
+    outline: 3px solid var(--foco);
+    outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 1.75rem 1rem 1.5rem;
+    }
+
+    main {
+        padding: 1.5rem 1rem 3rem;
+    }
+
+    form {
+        padding: 1.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    input[type="file"],
+    button[type="submit"] {
+        transition: none;
+    }
+}
